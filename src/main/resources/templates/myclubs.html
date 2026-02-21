@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Clubs • ClubSphere</title>
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #f9fafb; color: #333; }
+    header { background: #6b46c1; color: white; padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .branding { display: flex; align-items: center; gap: 0.75rem; }
+    .branding img { height: 60px; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    nav { display: flex; align-items: center; }
+    nav a { 
+      color: white; 
+      margin: 0 0.75rem; 
+      text-decoration: none; 
+      font-weight: 500; 
+      position: relative;
+    }
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    } 
+
+    /* Profile dropdown */
+    .profile-menu { position: relative; display: inline-block; }
+    .profile-pic {
+      width: 35px; height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #fff;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 45px;
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-width: 160px;
+      z-index: 1000;
+    }
+    .dropdown p {
+      margin: 0; padding: 0.75rem;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.75rem;
+      text-decoration: none;
+      color: #333;
+    }
+    .dropdown a:hover { background: #f5f5f5; }
+    .show { display: block; }
+
+    :root {
+      --muted: #6b7280;
+      --bg: #f9fafb;
+      --white: #fff;
+      --accent: #714cc6;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: #111827;
+    }
+
+    /* Subtle gradient header */
+    .page-head {
+      background: linear-gradient(180deg, #d0cafa 0%, #ffffff 100%);
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom: 1px solid rgba(16,24,40,0.06);
+    }
+    .page-head h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .page-head p {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .club-card {
+      background: var(--white);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .club-card img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-right: 1rem;
+    }
+
+    .club-info {
+      flex: 1;
+    }
+    .club-info h3 {
+      margin: 0;
+      color: var(--accent);
+    }
+    .club-info p {
+      margin: 0.25rem 0;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .explore-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .explore-btn:hover {
+      background: #372fc6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="branding">
+      <img src="Logos/svecw_logo2.webp" alt="College Logo">
+      <h1>ClubSphere</h1>
+    </div>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/explore">Explore Clubs</a>
+      <a href="/myclubs">My Clubs</a>
+      <a href="/notifications">Notifications</a>
+      
+      <!-- Dynamic Auth Slot -->
+      <div id="auth-nav"></div>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h1>My Clubs</h1>
+    <p>Here are the clubs you are a member of</p>
+  </div>
+
+  <section class="section">
+    <div class="club-card">
+      <img src="Logos/rhythmicthunders.jpg" alt="Rhythmic Thunders">
+      <div class="club-info">
+        <h3>Rhythmic Thunders</h3>
+        <p>Dance Club | 210+ Members</p>
+      </div>
+      <button class="explore-btn" onclick="window.location.href='/details'">View Events</button>
+    </div>
+
+    <div class="club-card">
+      <img src="Logos/sahaya.jpg" alt="Sahaya Club">
+      <div class="club-info">
+        <h3>Sahaya Club</h3>
+        <p>Charity & Service Club | 134+ Members</p>
+      </div>
+      <button class="explore-btn">View Events</button>
+    </div>
+  </section>
+
+  <script>
+    const role = sessionStorage.getItem("role");
+    const authNav = document.getElementById("auth-nav");
+
+    if (role) {
+      authNav.innerHTML = `
+        <div class="profile-menu">
+          <img src="Logos/profile1.jpeg" alt="Profile" class="profile-pic" onclick="toggleMenu()" />
+          <div class="dropdown" id="profile-dropdown">
+            <p>Welcome, ${role.charAt(0).toUpperCase() + role.slice(1)}</p>
+            <a href="/profile">My Profile</a>
+            <a href="#" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      `;
+    } else {
+      authNav.innerHTML = `<a href="/loginpage">Login</a>`;
+    }
+
+    function toggleMenu() {
+      document.getElementById("profile-dropdown").classList.toggle("show");
+    }
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = "/loginpage";
+    }
+  </script>
+
+</body>
+</html>

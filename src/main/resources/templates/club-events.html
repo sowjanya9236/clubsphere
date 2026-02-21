@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Events - ClubSphere</title>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; margin: 0; background: #f9fafb; }
+
+    .content { max-width: 1000px; margin: 2rem auto; padding: 1rem; }
+
+    .create-btn {
+      display: inline-block;
+      background: #6b46c1; color: white;
+      padding: 0.7rem 1.2rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+    .create-btn:hover { background: #553c9a; }
+
+    .event-form {
+      display: none;
+      background: white;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .event-form input, .event-form textarea {
+      width: 100%; margin: 0.5rem 0; padding: 0.6rem;
+      border: 1px solid #ccc; border-radius: 0.5rem;
+    }
+
+    .event-form button {
+      background: #6b46c1; color: white; border: none;
+      padding: 0.8rem 1.2rem; border-radius: 0.5rem;
+      cursor: pointer; margin-top: 0.5rem;
+    }
+
+    .event-card {
+      background: #fff;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .event-header {
+      display: flex; justify-content: space-between; cursor: pointer;
+    }
+
+    .event-details { display: none; margin-top: 1rem; }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #6b46c1;
+      padding: 0.8rem 2rem;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div>Rhythmic Thunders</div>
+</header>
+
+<section class="content">
+
+  <div class="create-btn" onclick="toggleForm()">+ Create Event</div>
+
+  <form class="event-form" id="eventForm" onsubmit="addEvent(event)">
+    <input type="text" placeholder="Event Name" required>
+    <input type="number" placeholder="Target Participants" required>
+    <textarea placeholder="Description" required></textarea>
+    <input type="text" placeholder="Venue" required>
+    <input type="text" placeholder="Contact Info" required>
+    <input type="datetime-local" required>
+
+    <button type="submit">Finish & Save Event</button>
+  </form>
+
+  <div id="eventsList"></div>
+
+</section>
+
+<script>
+
+function toggleForm() {
+  const form = document.getElementById("eventForm");
+  form.style.display = form.style.display === "block" ? "none" : "block";
+}
+
+function addEvent(e) {
+  e.preventDefault();
+
+  const form = document.getElementById("eventForm");
+
+  const eventData = {
+    eventName: form[0].value,
+    targetParticipants: parseInt(form[1].value),
+    description: form[2].value,
+    venue: form[3].value,
+    contactInfo: form[4].value,
+    eventDate: form[5].value
+  };
+
+  // 🔥 BACKEND CONNECTION
+  fetch("/club-events", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(eventData)
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Server error");
+    }
+    return response.json();
+  })
+  .then(savedEvent => {
+
+    const eventsList = document.getElementById("eventsList");
+    const card = document.createElement("div");
+    card.className = "event-card";
+
+    card.innerHTML = `
+      <div class="event-header" onclick="toggleDetails(this)">
+        <strong>${savedEvent.eventName}</strong>
+        <span>${new Date(savedEvent.eventDate).toLocaleString()}</span>
+      </div>
+      <div class="event-details">
+        <p><strong>Target Participants:</strong> ${savedEvent.targetParticipants}</p>
+        <p><strong>Description:</strong> ${savedEvent.description}</p>
+        <p><strong>Venue:</strong> ${savedEvent.venue}</p>
+        <p><strong>Contact Info:</strong> ${savedEvent.contactInfo}</p>
+      </div>
+    `;
+
+    eventsList.appendChild(card);
+
+    form.reset();
+    form.style.display = "none";
+
+    alert("Event saved successfully!");
+  })
+  .catch(error => {
+    console.error("Error:", error);
+    alert("Error connecting to backend.");
+  });
+}
+
+function toggleDetails(header) {
+  const details = header.nextElementSibling;
+  details.style.display = details.style.display === "block" ? "none" : "block";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Clubs - ClubSphere</title>
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #f9fafb; color: #333; }
+    header { background: #6b46c1; color: white; padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .branding { display: flex; align-items: center; gap: 0.75rem; }
+    .branding img { height: 60px; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    nav { display: flex; align-items: center; }
+    nav a { 
+      color: white; 
+      margin: 0 0.75rem; 
+      text-decoration: none; 
+      font-weight: 500; 
+      position: relative;
+    }
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    } 
+
+    /* Profile dropdown */
+    .profile-menu { position: relative; display: inline-block; }
+    .profile-pic {
+      width: 35px; height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #fff;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 45px;
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-width: 160px;
+      z-index: 1000;
+    }
+    .dropdown p {
+      margin: 0; padding: 0.75rem;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.75rem;
+      text-decoration: none;
+      color: #333;
+    }
+    .dropdown a:hover { background: #f5f5f5; }
+    .show { display: block; }
+
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #f9fafb; color: #333; }
+
+    /* Header gradient */
+    .header {
+      background: linear-gradient(180deg, #d0cafa, #ffffff);
+      padding: 2rem 1rem;
+      text-align: center;
+    } 
+    .header h1 { font-size: 2rem; margin-bottom: 1rem; }
+    .search-box {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 1rem;
+      padding: 0.5rem;
+    }
+    .search-box button {
+      border: none;
+      background: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #4f46e5;
+    }
+
+    /* Clubs grid */
+    .section {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .section h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+    }
+    .club-card {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .club-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    /* Banner with name + logo */
+    .club-banner {
+      background: #8557c9;
+      color: white;
+      padding: 1rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .club-banner img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      transition: transform 0.4s ease;
+    }
+    .club-card:hover .club-banner img {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    /* Content */
+    .club-content {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .club-content p {
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+      color: #0b0b0b;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+    .club-card:hover .club-content p {
+      opacity: 1;
+    }
+
+    /* Footer with star toggle + tooltip */
+    .club-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .club-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .club-link:hover {
+      text-decoration: none;
+    }
+  .star {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #070707;
+    transition: transform 0.2s, color 0.2s;
+    user-select: none;
+    position: relative;
+    z-index: 10; /* bring tooltip above */
+  }
+
+  .star:hover {
+    transform: scale(1.2);
+  }
+
+  .star.filled {
+    color: gold;
+  }
+
+  /* Tooltip */
+  .star::after {
+    content: "Add to My Clubs";
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 9999; /* force above everything */
+  }
+
+  .star:hover::after {
+    opacity: 1;
+  }
+
+  .star.filled::after {
+    content: "Remove from My Clubs";
+  }
+
+  /* Ensure card container doesn’t clip tooltip */
+  .club-card {
+    position: relative;
+    overflow: visible !important; /* allow tooltip outside */
+  }
+
+
+    /* Message popup */
+    .message {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #050505;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      display: none;
+      animation: fadeInOut 3s forwards;
+      z-index: 1000;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translate(-50%, 20px); }
+      10% { opacity: 1; transform: translate(-50%, 0); }
+      90% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, 20px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <img src="Logos/svecw_logo2.webp" alt="College Logo">
+      <h1>ClubSphere</h1>
+    </div>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/explore">Explore Clubs</a>
+      <a href="/myclubs">My Clubs</a>
+      <a href="/notifications">Notifications</a>
+      
+      <!-- Dynamic Auth Slot -->
+      <div id="auth-nav"></div>
+    </nav>
+  </header>
+
+
+  <!-- Header -->
+  <div class="header">
+    <h1>✨ Explore Campus Clubs</h1>
+    <div class="search-box">
+      <input type="text" placeholder="Search clubs...">
+      <button>🔍</button>
+    </div>
+  </div>
+
+  <!-- Clubs Grid -->
+  <section class="section">
+    <h2>All Clubs</h2>
+    <div class="clubs-grid">
+      <a href="/details" class="club-link">
+      <div class="club-card">
+        <div class="club-banner">
+          Rhythmic Thunders
+          <img src="Logos/rhythmicthunders.jpg" alt="Music Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A vibrant dance club that nurtures student talent in various dance forms. 
+            It promotes self-expression, 
+            entertainment, and impactful performances that inspire audiences.</p>
+          <div class="club-footer">
+            <span>210+ members</span>
+            <span class="star" onclick="toggleStar(this, 'Rhythmic Thunders')">☆</span>
+          </div>
+        </div>
+      </div>
+      </a>
+
+      <div class="club-card">
+        <div class="club-banner">
+          Hobby Horses
+          <img src="Logos/hobbyhorses.jpg" alt="Music Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A creative space where students engage in arts, crafts, and performing arts. 
+            The club encourages lifelong learning, collaboration, and self-expression 
+            through creative activities.</p>
+          <div class="club-footer">
+            <span>210+ members</span>
+            <span class="star" onclick="toggleStar(this, 'Hobby Horses')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          Sports Club
+          <img src="Logos/sports.jpg" alt="Photography Club Logo">
+        </div>
+        <div class="club-content">
+          <p>Encourages physical fitness, teamwork, and healthy competition 
+            through various indoor and outdoor sports. The club organizes tournaments, 
+            training sessions, and helps athletes represent the college.</p>
+          <div class="club-footer">
+            <span>134+ members</span>
+            <span class="star" onclick="toggleStar(this, 'sports Club')">☆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="section">
+    <div class="clubs-grid">
+      <div class="club-card">
+        <div class="club-banner">
+          ISTE Student Chapter
+          <img src="Logos/ISTE_logo.png" alt="Tech Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A professional chapter that enhances students technical skills through workshops, 
+            seminars, hackathons, and industrial exposure. It connects members with industry trends 
+            and innovations.</p>
+          <div class="club-footer">
+            <span>356+ members</span>
+            <span class="star" onclick="toggleStar(this, 'ISTE student chapter')">☆</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="club-card">
+        <div class="club-banner">
+          SplashOut
+          <img src="Logos/splashout.jpg" alt="Tech Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A creative hub for students passionate about drama, theater, 
+            and performance arts. Members explore acting, script writing, 
+            and stagecraft while showcasing talent through plays and skits.</p>
+          <div class="club-footer">
+            <span>356+ members</span>
+            <span class="star" onclick="toggleStar(this, 'splashout')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          Sahaya Club
+          <img src="Logos/sahaya.jpg" alt="Photography Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A student-run charity club that organizes blood donation drives,
+             collects food and clothes for the needy, and inspires social 
+             responsibility on campus.</p>
+          <div class="club-footer">
+            <span>134+ members</span>
+            <span class="star" onclick="toggleStar(this, 'sahaya Club')">☆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+    <section class="section">
+    <div class="clubs-grid">
+      <div class="club-card">
+        <div class="club-banner">
+          Ecofriendly Association
+          <img src="Logos/ecofriendly.jpg" alt="Tech Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A sustainability-focused club that promotes eco-friendly practices, 
+            awareness drives, and green initiatives on campus. 
+            Members work on projects like recycling, tree planting,
+             and innovation for a cleaner future.</p>
+          <div class="club-footer">
+            <span>356+ members</span>
+            <span class="star" onclick="toggleStar(this, 'Ecofriendly Club')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          Synergy Club
+          <img src="Logos/synergy_logo.jpg" alt="Music Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A multidisciplinary club that brings together students from 
+            different branches to collaborate, innovate, and organize events. 
+            It focuses on teamwork, leadership, and skill development through diverse activities.</p>
+          <div class="club-footer">
+            <span>210+ members</span>
+            <span class="star" onclick="toggleStar(this, 'synergy Club')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          SDG Club
+          <img src="Logos/sdg_club.jpg" alt="Photography Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A club dedicated to promoting the United Nations’ SDGs. 
+            Members engage in awareness campaigns, projects, 
+            and discussions on sustainability, equality, and responsible innovation.</p>
+          <div class="club-footer">
+            <span>134+ members</span>
+            <span class="star" onclick="toggleStar(this, 'sdg Club')">☆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="section">
+    <div class="clubs-grid">
+      <div class="club-card">
+        <div class="club-banner">
+          Rock Me Fab
+          <img src="Logos/rockmefab.jpg" alt="Tech Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A club that blends awareness of social issues with student creativity. 
+            It provides a stage 
+            for showcasing diverse talents while promoting responsibility and engagement.</p>
+          <div class="club-footer">
+            <span>356+ members</span>
+            <span class="star" onclick="toggleStar(this, 'rock me fab Club')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          MECOW
+          <img src="Logos/mecow.jpg" alt="Mecow Logo">
+        </div>
+        <div class="club-content">
+          <p>Celebrates international observance days declared by the UN. 
+            Through events and activities, members improve communication, leadership, and critical thinking skills.</p>
+          <div class="club-footer">
+            <span>210+ members</span>
+            <span class="star" onclick="toggleStar(this, 'Mecow Club')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          Style & Slay
+          <img src="Logos/style&slay.jpg" alt="Photography Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A platform for students passionate about fashion and design. 
+            Members create, showcase, and celebrate unique styles—turning 
+            ideas into dreams on the runway.</p>
+          <div class="club-footer">
+            <span>134+ members</span>
+            <span class="star" onclick="toggleStar(this, 'Photography Club')">☆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="section">
+    <div class="clubs-grid">
+      <div class="club-card">
+        <div class="club-banner">
+          ToastMasters
+          <img src="Logos/toastmasters.jpg" alt="Tech Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A leadership and communication club that helps 
+            students build confidence, improve public speaking, 
+            and develop teamwork skills. Members practice speeches, 
+            receive feedback, and grow into effective leaders.</p>
+          <div class="club-footer">
+            <span>356+ members</span>
+            <span class="star" onclick="toggleStar(this, 'Toast masters')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          Photography
+          <img src="Logos/photography.jpg" alt="Photography Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A space for photography enthusiasts 
+            to capture, create, and share visual stories. 
+            The club conducts photo walks, contests, and 
+            workshops on photography and editing.</p>
+          <div class="club-footer">
+            <span>134+ members</span>
+            <span class="star" onclick="toggleStar(this, 'Photography Club')">☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="club-card">
+        <div class="club-banner">
+          Page Turners
+          <img src="Logos/pageTurners.jpg" alt="Music Club Logo">
+        </div>
+        <div class="club-content">
+          <p>A community for book lovers to explore fiction 
+            and nonfiction. The club hosts reading sessions, 
+            discussions, and competitions to nurture a love 
+            for literature.</p>
+          <div class="club-footer">
+            <span>210+ members</span>
+            <span class="star" onclick="toggleStar(this, 'page turners')">☆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup message -->
+  <div id="message" class="message"></div>
+
+  <script>
+    function toggleStar(star, clubName) {
+      const messageBox = document.getElementById("message");
+      if (star.classList.contains("filled")) {
+        star.classList.remove("filled");
+        star.innerText = "☆";
+        messageBox.innerText = `Removed from My Clubs: ${clubName}`;
+      } else {
+        star.classList.add("filled");
+        star.innerText = "⭐";
+        messageBox.innerText = `🎉 Hurraay! Welcome to ${clubName}!`;
+      }
+      messageBox.style.display = "block";
+      setTimeout(() => { messageBox.style.display = "none"; }, 3000);
+    }
+  </script>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <p>© 2025 ClubSphere. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#">MRhythmic Thunders Instagram</a>
+      <a href="#">Hobby Horses Instagram</a>
+      <a href="#">Sports Club Instagram</a>
+      <a href="#">ISTE Instagram</a>
+      <a href="#">SplashOut Instagram</a>
+      <a href="#">Sahaya Club Instagram</a>
+      <a href="#">EcoFriendly Instagram</a>
+      <a href="#">Synergy Club Instagram</a>
+      <a href="#">Photography Club Instagram</a>
+      <a href="#">SDG Club Instagram</a>
+      <a href="#">Rock Me FabClub Instagram</a>
+      <a href="#">MECOW Club Instagram</a>
+      <a href="#">Style&Slay Club Instagram</a>
+      <a href="#">ToastMasters Instagram</a>
+      <a href="#">PageTurners Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #7e6daf;
+    color: #0d0d0d;
+    padding: 2rem 1rem;
+    margin-top: 15rem;
+  }
+  .footer-content {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+  }
+  .footer p {
+    margin-bottom: 3rem;
+    font-size: 0.9rem;
+  }
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    justify-items: center;
+  }
+  .social-links a {
+    color: #1c1c1d;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .social-links a:hover {
+    color: #ffffff;
+  }
+</style>
+
+<script>
+    const role = sessionStorage.getItem("role");
+    const authNav = document.getElementById("auth-nav");
+
+    if (role) {
+      authNav.innerHTML = `
+        <div class="profile-menu">
+          <img src="Logos/profile1.jpeg" alt="Profile" class="profile-pic" onclick="toggleMenu()" />
+          <div class="dropdown" id="profile-dropdown">
+            <p>Welcome, ${role.charAt(0).toUpperCase() + role.slice(1)}</p>
+            <a href="/profile">My Profile</a>
+            <a href="#" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      `;
+    } else {
+      authNav.innerHTML = `<a href="/loginpage">Login</a>`;
+    }
+
+    function toggleMenu() {
+      document.getElementById("profile-dropdown").classList.toggle("show");
+    }
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = "/loginpage";
+    }
+  </script>
+
+</body>
+
+</html>

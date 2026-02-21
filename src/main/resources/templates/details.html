@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Events • ClubSphere</title>
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #f9fafb; color: #333; }
+    header { background: #6b46c1; color: white; padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .branding { display: flex; align-items: center; gap: 0.75rem; }
+    .branding img { height: 60px; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    nav { display: flex; align-items: center; }
+    nav a { 
+      color: white; 
+      margin: 0 0.75rem; 
+      text-decoration: none; 
+      font-weight: 500; 
+      position: relative;
+    }
+
+    .page-head {
+      background: linear-gradient(180deg, #d0cafa 0%, #ffffff 100%);
+      text-align: center;
+      padding: 2rem  1rem;
+      border-bottom: 1px solid rgba(16,24,40,0.06);
+    }
+    .page-head h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .page-head p {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    } 
+
+    /* Profile dropdown */
+    .profile-menu { position: relative; display: inline-block; }
+    .profile-pic {
+      width: 35px; height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #fff;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 45px;
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-width: 160px;
+      z-index: 1000;
+    }
+    .dropdown p {
+      margin: 0; padding: 0.75rem;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.75rem;
+      text-decoration: none;
+      color: #333;
+    }
+    .dropdown a:hover { background: #f5f5f5; }
+    .show { display: block; }
+
+
+    :root{
+      --accent-1: #9968e2;
+      --accent-2: #8442e7;
+      --muted: #6b7280;
+      --card-shadow: rgba(16,24,40,0.06);
+      --success: #16a34a;
+      --danger: #ef4444;
+      --bg: #f9fafb;
+      --white: #fff;
+    }
+
+    /* Base */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: #111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, #d0cafa 0%, #ffffff 100%);
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(16,24,40,0.04);
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      color: #1f2937;
+    }
+    .header p {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1060px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Event list card */
+    .event-card {
+      background: var(--white);
+      border-radius: 0.7rem;
+      box-shadow: 0 6px 16px var(--card-shadow);
+      overflow: visible;
+      margin-bottom: 1rem;
+      transition: transform .18s ease, box-shadow .18s ease;
+      border: 1px solid rgba(16,24,40,0.03);
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(16,24,40,0.09);
+    }
+
+    /* event header row */
+    .event-header {
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 1rem 1rem;
+      gap: 1rem;
+    }
+    .event-left {
+      display:flex;
+      gap: 1rem;
+      align-items:center;
+      min-width: 0;
+    }
+    .event-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    .event-meta {
+      display:flex;
+      gap: 0.6rem;
+      align-items:center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* status badge */
+    .badge {
+      display:inline-flex;
+      align-items:center;
+      gap:0.4rem;
+      padding: 0.28rem .6rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .badge.upcoming { background: linear-gradient(90deg,var(--accent-1),var(--accent-2)); }
+    .badge.completed { background: #318829; }
+    .when {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* chevron button */
+    .chev-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.25rem;
+      padding: .4rem;
+      border-radius: .5rem;
+      transition: transform .18s ease, background .12s;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .chev-btn:hover { background: rgba(16,24,40,0.04); }
+    .chev-icon { transition: transform .22s ease; }
+
+    /* details (collapsible) */
+    .details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .38s cubic-bezier(.2,.9,.2,1), padding .2s;
+      padding: 0 1rem;
+      border-top: 1px solid rgba(16,24,40,0.03);
+    }
+    .details.open {
+      padding: 1rem;
+    }
+
+    /* details grid: left fields | right poster */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1rem;
+      align-items: start;
+    }
+    .field {
+      margin-bottom: .3rem;
+      font-size: .95rem;
+    }
+    .field strong { display:block; color:#111827; font-weight:700; margin-bottom:.25rem; }
+    .field .value { color:var(--muted); font-weight:500; }
+
+    /* poster / right column */
+    .poster {
+      border-radius: .6rem;
+      overflow: hidden;
+      border: 1px solid rgba(16,24,40,0.04);
+      background: #f3f4f6;
+    }
+    .poster img {
+      width:100%;
+      display:block;
+      height: 200px;
+      object-fit: cover;
+    }
+    .poster .poster-body {
+      padding: .6rem;
+      display:flex;
+      flex-direction:column;
+      gap:.6rem;
+    }
+    .poster .btn {
+      display:inline-block;
+      padding:.5rem .75rem;
+      border-radius: .45rem;
+      background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color: #fff;
+      font-weight:600;
+      text-align:center;
+      cursor:pointer;
+      box-shadow: 0 6px 14px rgba(132,66,231,0.12);
+      font-size:.95rem;
+    }
+    .poster a { text-decoration:none; color:inherit; }
+
+    /* small helpers */
+    .muted { color: var(--muted); font-size: .92rem; }
+    .two-col {
+      display:flex;
+      gap: .6rem;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    /* responsive / collapse */
+    @media (max-width: 920px) {
+      .details-grid { grid-template-columns: 1fr; }
+      .poster img { height: 180px; }
+      .poster { width: 100%; }
+    }
+
+    /* ensure chevron rotation when open */
+    .chev-open .chev-icon { transform: rotate(180deg); }
+
+    /* for accessibility focus */
+    .chev-btn:focus { outline: 3px solid rgba(99,102,241,0.18); }
+
+    /* small note style */
+    .note { font-size: .9rem; color: var(--muted); margin-top:.5rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="branding">
+      <img src="Logos/svecw_logo2.webp" alt="College Logo">
+      <h1>ClubSphere</h1>
+    </div>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/explore">Explore Clubs</a>
+      <a href="/myclubs">My Clubs</a>
+      <a href="/notifications">Notifications</a>
+      
+      <!-- Dynamic Auth Slot -->
+      <div id="auth-nav"></div>
+    </nav>
+  </header>
+
+
+  <div class="page-head">
+    <h1>Rhythmic Thunders</h1>
+    <p>Events & Activities</p>
+  </div>
+
+  <main class="container">
+
+    <!-- Event list start -->
+    <div id="eventsList">
+
+      <!-- Template-based items will be injected by JS below -->
+      <!-- Example static block (JS will render dynamic ones) -->
+
+    </div>
+    <!-- Event list end -->
+
+  </main>
+
+  <script>
+    
+    const events = [
+      {
+        id: 1,
+        title: "Campus Photo Walk",
+        organizer: "Rhythmic Thunders",
+        date: "2025-09-22T07:30:00",   // ISO datetime
+        description: "A guided photo walk across campus focusing on portrait and street photography. Bring your camera or phone.",
+        targetParticipants: "All students, beginners welcome",
+        venue: "Central Lawn",
+        contactInfo: "ananya@example.edu | +91 98765 43210",
+        poster: "posters/poster1.jpg",
+        googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSc6B4PvpK_Xpf7P1QHukexWps8-9GbMR4_RQ4GUXDTxKH1Sew/viewform?usp=header"
+      },
+      {
+        id: 2,
+        title: "Portrait Lighting Workshop",
+        organizer: "Rhythmic Thunders",
+        date: "2025-09-12T14:00:00",
+        description: "Hands-on studio lighting workshop covering softboxes, reflectors, and basic portrait lighting setups.",
+        targetParticipants: "Members & interested non-members (limited seats)",
+        venue: "Media Lab - Room 203",
+        contactInfo: "rohan@example.edu | +91 91234 56789",
+        poster: "posters/poster2.jpg",
+        googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSc6B4PvpK_Xpf7P1QHukexWps8-9GbMR4_RQ4GUXDTxKH1Sew/viewform?usp=header"
+      },
+      {
+        id: 3,
+        title: "Annual Photo Exhibition",
+        organizer: "Rhythmic Thunders",
+        date: "2025-10-05T10:00:00",
+        description: "Showcase of campus photography from students across departments. Open to public. Awards at 5 PM.",
+        targetParticipants: "All students, faculty",
+        venue: "Auditorium Foyer",
+        contactInfo: "events@example.edu | +91 90000 11111",
+        poster: "posters/poster3.jpg",
+        googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSc6B4PvpK_Xpf7P1QHukexWps8-9GbMR4_RQ4GUXDTxKH1Sew/viewform?usp=header"
+      }
+    ];
+
+    /* utility: calculate days diff */
+    function daysDiff(isoDateStr) {
+      const now = new Date();
+      const then = new Date(isoDateStr);
+      // reset times (for day counts)
+      const n = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const t = new Date(then.getFullYear(), then.getMonth(), then.getDate());
+      const diffMs = t - n;
+      const days = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      return days;
+    }
+
+    function formatReadable(isoDateStr) {
+      const d = new Date(isoDateStr);
+      return d.toLocaleString(undefined, {
+        weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+      });
+    }
+
+    /* build event card element */
+    function renderEventCard(ev) {
+      const days = daysDiff(ev.date);
+      const isUpcoming = days >= 0;
+      const badgeText = isUpcoming ? (days === 0 ? "Today" : (days === 1 ? "1 day to go" : `${days} days to go`)) : "Completed";
+      const badgeClass = isUpcoming ? "upcoming" : "completed";
+
+      const container = document.createElement("article");
+      container.className = "event-card";
+
+      container.innerHTML = `
+        <div class="event-header" id="event-${ev.id}">
+          <div class="event-left">
+            <div style="display:flex;flex-direction:column;">
+              <div class="event-title">${ev.title}</div>
+              <div class="event-meta">
+                <div class="muted">${ev.organizer}</div>
+                <div class="muted">&middot;</div>
+                <div class="when">${formatReadable(ev.date)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:0.8rem;">
+            <div class="badge ${badgeClass}">${isUpcoming ? badgeText : 'Completed'}</div>
+
+            <button class="chev-btn" aria-expanded="false" aria-controls="details-${ev.id}">
+              <svg class="chev-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 9l6 6 6-6" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="details-${ev.id}" class="details" aria-hidden="true">
+          <div class="details-grid">
+            <div>
+              <div class="field">
+                <strong>Event Name</strong>
+                <div class="value">${ev.title}</div>
+              </div>
+
+              <div class="field">
+                <strong>Target Participants</strong>
+                <div class="value">${ev.targetParticipants}</div>
+              </div>
+
+              <div class="field">
+                <strong>Description</strong>
+                <div class="value">${ev.description}</div>
+              </div>
+
+              <div class="field">
+                <strong>Venue</strong>
+                <div class="value">${ev.venue}</div>
+              </div>
+
+              <div class="field">
+                <strong>Contact Info</strong>
+                <div class="value">${ev.contactInfo}</div>
+              </div>
+
+            </div>
+
+            <aside class="poster">
+              <img src="${ev.poster}" alt="${ev.title} poster" />
+              <div class="poster-body">
+                <div class="muted">Poster & Registration</div>
+                <a class="btn" href="${ev.googleForm}" target="_blank" rel="noopener">Open Registration Form</a>
+                <div class="note"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+
+      // attach toggle behavior
+      const btn = container.querySelector(".chev-btn");
+      const detailsEl = container.querySelector(".details");
+      const chevIcon = container.querySelector(".chev-icon");
+
+      btn.addEventListener("click", () => {
+        const open = detailsEl.classList.toggle("open");
+        if (open) {
+          // calculate natural height for a smooth transition
+          detailsEl.style.maxHeight = detailsEl.scrollHeight + "px";
+          detailsEl.setAttribute("aria-hidden","false");
+          btn.setAttribute("aria-expanded","true");
+          btn.classList.add("chev-open");
+        } else {
+          detailsEl.style.maxHeight = "0px";
+          detailsEl.setAttribute("aria-hidden","true");
+          btn.setAttribute("aria-expanded","false");
+          btn.classList.remove("chev-open");
+        }
+      });
+
+      // ensure animation height is correct on window resize (if open)
+      window.addEventListener("resize", () => {
+        if (detailsEl.classList.contains("open")) {
+          detailsEl.style.maxHeight = detailsEl.scrollHeight + "px";
+        }
+      });
+
+      return container;
+    }
+
+    // render all events
+    const list = document.getElementById("eventsList");
+    events.forEach(ev => {
+      list.appendChild(renderEventCard(ev));
+    });
+  </script>
+
+  <script>
+    const role = sessionStorage.getItem("role");
+    const authNav = document.getElementById("auth-nav");
+
+    if (role) {
+      authNav.innerHTML = `
+        <div class="profile-menu">
+          <img src="Logos/profile1.jpeg" alt="Profile" class="profile-pic" onclick="toggleMenu()" />
+          <div class="dropdown" id="profile-dropdown">
+            <p>Welcome, ${role.charAt(0).toUpperCase() + role.slice(1)}</p>
+            <a href="/profile">My Profile</a>
+            <a href="#" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      `;
+    } else {
+      authNav.innerHTML = `<a href="/loginpage">Login</a>`;
+    }
+
+    function toggleMenu() {
+      document.getElementById("profile-dropdown").classList.toggle("show");
+    }
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = "/loginpage";
+    }
+  </script>
+
+</body>
+</html>

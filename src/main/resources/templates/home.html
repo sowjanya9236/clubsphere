@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClubSphere - Campus Clubs</title>
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #f9fafb; color: #333; }
+    header { background: #6b46c1; color: white; padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .branding { display: flex; align-items: center; gap: 0.75rem; }
+    .branding img { height: 60px; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    nav { display: flex; align-items: center; }
+    nav a { 
+      color: white; 
+      margin: 0 0.75rem; 
+      text-decoration: none; 
+      font-weight: 500; 
+      position: relative;
+    }
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    } 
+
+    /* Profile dropdown */
+    .profile-menu { position: relative; display: inline-block; }
+    .profile-pic {
+      width: 35px; height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #fff;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 45px;
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-width: 160px;
+      z-index: 1000;
+    }
+    .dropdown p {
+      margin: 0; padding: 0.75rem;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.75rem;
+      text-decoration: none;
+      color: #333;
+    }
+    .dropdown a:hover { background: #f5f5f5; }
+    .show { display: block; }
+
+    /* Existing styles */
+    .hero { text-align: center; padding: 2rem 1rem; background: linear-gradient(135deg, #713fe8, #6e53cf); color: white; }
+    .hero h2 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .hero p { font-size: 1.1rem; margin-bottom: 1rem; }
+    .hero button { padding: 0.75rem 1.5rem; border: none; background: white; color: #5e57e2; font-weight: 600; border-radius: 0.5rem; cursor: pointer; }
+    .hero button:hover { background: #f0f0f0; }
+
+    .stats { display: flex; justify-content: center; gap: 2rem; background: #eef2ff; padding: 1rem; }
+    .stat { text-align: center; font-weight: 600; color: #4f46e5; }
+
+    .section { padding: 2rem; max-width: 1200px; margin: auto; }
+    .section h3 { margin-bottom: 1rem; }
+
+    .clubs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .club-card { background: white; border-radius: 0.75rem; padding: 1rem; box-shadow: 0 4px 8px rgba(0,0,0,0.05); transition: transform 0.2s; }
+    .club-card:hover { transform: scale(1.03); }
+    .club-card img {
+      width: 60px; height: 60px; border-radius: 50%;
+      float: right; margin-left: 12px; margin-bottom: 8px;
+    }
+
+    .explore-btn { margin-top: 1rem; display: inline-block; padding: 0.5rem 1rem; border-radius: 0.5rem; background: #4f46e5; color: white; text-decoration: none; font-weight: 600; }
+    .explore-btn:hover { transform: scale(1.03); }
+
+    .carousel { display: flex; overflow-x: auto; gap: 1rem; scroll-snap-type: x mandatory; }
+    .event-card { flex: 0 0 300px; background: white; border-radius: 0.75rem; padding: 1rem; box-shadow: 0 4px 8px rgba(0,0,0,0.05); scroll-snap-align: start; }
+
+    .gallery { display: flex; overflow-x: auto; gap: 1.5rem; }
+    .gallery img { border-radius: 0.75rem; height: 200px; object-fit: cover; }
+
+    .testimonials { display: grid; gap: 1rem; }
+    .testimonial { background: white; padding: 1rem; border-radius: 0.75rem; box-shadow: 0 4px 8px rgba(0,0,0,0.05); font-style: italic; }
+    .testimonial span { display: block; margin-top: 0.5rem; font-weight: bold; color: #4f46e5; }
+
+    footer { background: #6e53cf; color: #eff1f6; text-align: center; padding: 2rem 1rem; margin-top: 10rem; }
+    footer a { color: #f0f0f1; margin: 0 0.5rem; text-decoration: none; }
+    .footer-logo { margin-bottom: 2rem; }
+    .footer-logo img { height: 35px; opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="branding">
+      <img src="Logos/svecw_logo2.webp" alt="College Logo">
+      <h1>ClubSphere</h1>
+    </div>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/explore">Explore Clubs</a>
+      <a href="/myclubs">My Clubs</a>
+      <a href="/notifications">Notifications</a>
+      <div class="profile">
+      <img src="Logos/profile1.jpeg" alt="Profile" class="profile-pic">
+        </div>
+      
+      <!-- Dynamic Auth Slot -->
+      <div id="auth-nav"></div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Discover & Join Exciting Campus Clubs 🎉</h2>
+    <p>Stay updated with events, workshops, and fun activities.</p>
+    <button onclick="document.getElementById('clubs').scrollIntoView({behavior:'smooth'})">Explore Clubs</button>
+  </section>
+
+  <!-- Quick Stats -->
+  <div class="stats">
+    <div class="stat">💡 15 Clubs</div>
+    <div class="stat">📅 54 Events Happened This Year</div>
+    <div class="stat">🔥 5 Coming This Week</div>
+  </div>
+
+  <!-- Clubs Glimpse -->
+  <section id="clubs" class="section">
+    <h3>Clubs Glimpse</h3>
+    <div class="clubs-grid">
+      <div class="club-card">
+        <img src="Logos/splashout.jpg" alt="Tech Club">
+        <h4>SplashOut</h4>
+        <p>A stage for students to explore drama, storytelling, and expressive performance.</p>
+      </div>
+      <div class="club-card">
+        <img src="Logos/sdg_club.jpg" alt="Music Club">
+        <h4>SDG Club</h4>
+        <p>A platform to drive awareness and action aligned with the UN Sustainable Development Goals.</p>
+      </div>
+      <div class="club-card">
+        <img src="Logos/sahaya.jpg" alt="Photography Club">
+        <h4>Sahaya Club</h4>
+        <p>A student-run outreach initiative dedicated to serving society through charity and compassion.</p>
+      </div>
+      <div class="club-card">
+        <img src="Logos/style&slay.jpg" alt="Photography Club">
+        <h4>Style & Slay</h4>
+        <p>Fashion club that turns creativity into style, designing trends and dreams.</p>
+      </div>
+    </div>
+    <a href="/explore" class="explore-btn">Explore All Clubs →</a>
+  </section>
+
+  <!-- Featured Events Carousel -->
+  <section id="events" class="section">
+    <h3>🔥 Featured Events</h3>
+    <div class="carousel">
+      <div class="event-card">
+        <h4>Hackathon 2025</h4>
+        <p>Organized by Tech Club. ⏳ 2 days left.</p>
+      </div>
+      <div class="event-card">
+        <h4>Open Mic Night</h4>
+        <p>Organized by Music Club. 🎤 Happening Tomorrow.</p>
+      </div>
+      <div class="event-card">
+        <h4>Photo Exhibition</h4>
+        <p>Photography Club showcase. 📸 This Weekend.</p>
+      </div>
+      <div class="event-card">
+        <h4>Battle of Moves</h4>
+        <p>Rhythmic Thunders dance-off! 💃🕺 Join us this Saturday evening.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Gallery -->
+  <section class="section">
+    <h3>✨ Moments from Campus</h3>
+    <div class="gallery">
+      <img src="events/event1.jpg" alt="Event 1">
+      <img src="events/event2.jpg" alt="Event 2">
+      <img src="events/event3.jpg" alt="Event 3">
+      <img src="events/event4.jpg" alt="Event 2">
+      <img src="events/event5.jpg" alt="Event 3">
+      <img src="events/event6.jpg" alt="Event 2">
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <h3>💬 What Students Say</h3>
+    <div class="testimonials">
+      <div class="testimonial">“Joining the Music Club gave me lifelong friends and unforgettable stage moments.” <span>– Ananya, 3rd Year</span></div>
+      <div class="testimonial">“Hackathon nights with Tech Club pushed me to explore real-world coding.” <span>– Rohan, 2nd Year</span></div>
+      <div class="testimonial">“Toastmasters helped me conquer stage fear and become more confident in my presentations.” <span>– Sneha, 4th Year</span></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 ClubSphere | Made for Campus Community</p>
+    <p>
+      <a href="#">About</a> |
+      <a href="#">Contact</a> |
+      <a href="#">FAQ</a> |
+      <a href="#">Suggest a Club</a>
+    </p>
+    <p>
+      Follow Clubs on Instagram: 
+      <a href="#">Music Club</a> |
+      <a href="#">Tech Club</a> |
+      <a href="#">Photography Club</a>
+    </p>
+  </footer>
+
+  <!-- 🔹 Script for Dynamic Login/Profile -->
+  <script>
+    const role = sessionStorage.getItem("role");
+    const authNav = document.getElementById("auth-nav");
+
+    if (role) {
+      authNav.innerHTML = 
+        <div class="profile-menu">
+          <img src="Logos/profile1.jpeg" alt="Profile" class="profile-pic" onclick="toggleMenu()" />
+          <div class="dropdown" id="profile-dropdown">
+            <p>Welcome, ${role.charAt(0).toUpperCase() + role.slice(1)}</p>
+            <a href="/profile">My Profile</a>
+            <a href="#" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      ;
+    } else {
+      authNav.innerHTML = `<a href="/loginpage">Login</a>`;
+    }
+
+    function toggleMenu() {
+      document.getElementById("profile-dropdown").classList.toggle("show");
+    }
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = "/loginpage";
+    }
+  </script>
+
+</body>
+</html>

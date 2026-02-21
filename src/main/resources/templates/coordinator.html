@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordinator Dashboard - ClubSphere</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; margin: 0; background: #f9fafb; }
+    header { background: linear-gradient(180deg, #d0cafa, #fff); padding: 2rem; text-align: center; }
+    header h1 { margin: 0; }
+
+    .clubs-section {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .club-card {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .club-card:hover { transform: scale(1.05); }
+    .club-card img {
+      width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;
+    }
+
+    /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #6b46c1; /* purple header */
+    padding: 0.8rem 2rem;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+/* Club info */
+.club-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.club-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.club-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.page-head {
+      background: linear-gradient(180deg, #d0cafa 0%, #ffffff 100%);
+      text-align: center;
+      padding: 1rem 1rem;
+    }
+
+/* Navigation */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: opacity 0.3s;
+  }
+
+  .nav-links a:hover {
+    opacity: 0.8;
+  }
+
+  /* Profile circle */
+  .profile-pic {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+  }
+
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+  <div class="club-info">
+    <span class="club-name"><img src="Logos/SVECW_logo2.webp" height="60 px"></span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="/coordinator">Home</a>   
+    <a href="/explore1">Explore Clubs</a>
+    <a href="/requests">Requests</a>
+    <a href="/reports">Reports</a>
+    <a href="/analytics">Analytics</a>
+    <div class="profile">
+      <img src="Logos/profile1.jpeg" alt="Profile" class="profile-pic">
+    </div>
+  </nav>
+</header>
+    <div class="page-head">
+    <h3 align ="center">Here are the clubs you manage...</h3>
+    </div>
+    </body>
+  <section class="clubs-section">
+    <div class="club-card" onclick="location.href='/club-events?club=RhythmicThunders'">
+      <img src="Logos/rhythmicthunders.jpg" alt="Rhythmic Thunders">
+      <h3>Rhythmic Thunders</h3>
+    </div>
+    <div class="club-card" onclick="location.href='/club-events?club=SportsClub'">
+      <img src="Logos/sports.jpg" alt="Sports Club">
+      <h3>Sports Club</h3>
+    </div>
+    <!-- Add more clubs here -->
+  </section>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>club interests</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9fafb;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to bottom, #d0cafa, #ffffff);
+      color: #1a1a1a;
+      padding: 2rem 1rem 3rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: auto;
+      padding: 1rem;
+    }
+
+    .club-card {
+      position: relative;
+      cursor: pointer;
+      text-align: center;
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem 0.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .club-card:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo-wrapper img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: opacity 0.3s;
+    }
+
+    /* Tooltip */
+    .logo-wrapper::after {
+      content: attr(data-info);
+      position: absolute;
+      top: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.3rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 10;
+    }
+
+    .logo-wrapper:hover::after {
+      opacity: 1;
+    }
+
+    .club-card.selected img {
+      border: 4px solid #22c55e;
+    }
+
+    .tick {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      background: #22c55e;
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .club-card.selected .tick {
+      display: block;
+    }
+
+    .next-btn {
+      margin: 2rem auto;
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: #713fe8;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .next-btn:disabled {
+      background: #bbb;
+      cursor: not-allowed;
+    }
+
+    .next-btn:hover:not(:disabled) {
+      background: #5b31c7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Select atleast 2 clubs you are interested in</header>
+
+  <div class="clubs-grid">
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="Drama and performances">
+        <img src="Logos/splashout.jpg" alt="SplashOut">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="Driving UN SDG awareness">
+        <img src="Logos/sdg_club.jpg" alt="SDG Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="Serving society with compassion">
+        <img src="Logos/sahaya.jpg" alt="Sahaya Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="Fashion and creativity">
+        <img src="Logos/style&slay.jpg" alt="Style & Slay">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="Dance and rhythmic moves">
+        <img src="Logos/rhythmicthunders.jpg" alt="Rhythmic Thunders">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="sustainability focused">
+        <img src="Logos/ecofriendly.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="arts & crafts">
+        <img src="Logos/hobbyhorses.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="professional student chapter">
+        <img src="Logos/ISTE_logo.png" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="News enthusiasts assemble">
+        <img src="Logos/hinduFutureIndia.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="community for book lovers">
+        <img src="Logos/pageTurners.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="Capture, create, share visuals">
+        <img src="Logos/photography.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="Encourages diverse talents">
+        <img src="Logos/rockmefab.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="indoor & outdoor sports">
+        <img src="Logos/sports.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="students unit">
+        <img src="Logos/synergy_logo.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="club-card">
+      <div class="logo-wrapper" data-info="public speaking skills aid">
+        <img src="Logos/toastmasters.jpg" alt="Tech Club">
+      </div>
+      <div class="tick">✔</div>
+    </div>
+  </div>
+
+  <button class="next-btn" id="next-btn" disabled>Next →</button>
+
+  <script>
+    const minRequired = 2; 
+    const clubCards = document.querySelectorAll(".club-card");
+    const nextBtn = document.getElementById("next-btn");
+
+    clubCards.forEach(card => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("selected");
+        checkSelection();
+      });
+    });
+
+    function checkSelection() {
+      const selected = document.querySelectorAll(".club-card.selected").length;
+      nextBtn.disabled = selected < minRequired;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      const role = sessionStorage.getItem("role");
+      if (role === "coordinator") {
+        window.location.href = "/coordinator";
+      } else {
+        window.location.href = "/home";
+      }
+    });
+  </script>
+
+</body>
+</html>
